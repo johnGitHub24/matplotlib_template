@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matplotlib 視覺化範本 - 專案結構說明</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 20px 0 15px 0;
+        }
+        
+        .mermaid-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+            overflow-y: auto;
+            min-height: 400px;
+        }
+        
+        .directory-tree {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        
+        .directory-tree .dir {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .directory-tree .file {
+            color: #f8f8f2;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .back-link:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Matplotlib 視覺化範本</h1>
+            <div class="subtitle">專案結構與架構說明文件</div>
+        </header>
+        
+        <div class="content">
+            <a href="index.html" class="back-link">← 返回文件索引</a>
+            
+            <!-- 專案結構 -->
+            <section class="section">
+                <h2>📁 專案目錄結構</h2>
+                
+                <div class="directory-tree">
+<span class="dir">matplotlib_template/</span>
+├── <span class="file">README.md</span>                 <span style="color: #75715e;"># 專案說明文件</span>
+├── <span class="file">dev-template.md</span>          <span style="color: #75715e;"># 開發程式範本</span>
+├── <span class="file">main.py</span>                  <span style="color: #75715e;"># 主程式</span>
+├── <span class="file">requirements.txt</span>          <span style="color: #75715e;"># 依賴套件清單</span>
+├── <span class="dir">data/</span>                     <span style="color: #75715e;"># 資料目錄</span>
+│   └── <span class="file">test_data.csv</span>
+├── <span class="dir">figures/</span>                  <span style="color: #75715e;"># 圖表輸出目錄</span>
+│   ├── <span class="file">scatter_plot.png</span>
+│   ├── <span class="file">line_chart.png</span>
+│   ├── <span class="file">classification_boundary.png</span>
+│   ├── <span class="file">regression_scatter.png</span>
+│   └── <span class="file">summary_plot.png</span>
+├── <span class="dir">src/</span>                      <span style="color: #75715e;"># 原始碼目錄</span>
+│   └── <span class="file">__init__.py</span>
+├── <span class="dir">notebooks/</span>                 <span style="color: #75715e;"># Jupyter Notebook 目錄</span>
+├── <span class="dir">tests/</span>                     <span style="color: #75715e;"># 測試檔案</span>
+│   └── <span class="file">test_main.py</span>
+└── <span class="dir">docs/</span>                     <span style="color: #75715e;"># 文檔目錄</span>
+    ├── <span class="dir">diagrams/</span>              <span style="color: #75715e;"># Mermaid 圖表</span>
+    │   ├── <span class="file">workflow.mmd</span>
+    │   └── <span class="file">structure.mmd</span>
+    └── <span class="dir">html/</span>                  <span style="color: #75715e;"># HTML 頁面</span>
+        ├── <span class="file">index.html</span>
+        └── <span class="file">project_structure.html</span>
+                </div>
+            </section>
+            
+            <!-- 專案結構圖 -->
+            <section class="section">
+                <h2>🏗️ 專案結構圖</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+graph TB
+    Root[matplotlib_template/] --> README[README.md]
+    Root --> DevTemplate[dev-template.md]
+    Root --> Main[main.py]
+    Root --> Req[requirements.txt]
+    Root --> DataDir[data/]
+    Root --> FiguresDir[figures/]
+    Root --> SrcDir[src/]
+    Root --> NotebooksDir[notebooks/]
+    Root --> TestsDir[tests/]
+    Root --> DocsDir[docs/]
+    
+    DataDir --> DataCSV[test_data.csv]
+    
+    FiguresDir --> ScatterFig[scatter_plot.png]
+    FiguresDir --> LineFig[line_chart.png]
+    FiguresDir --> BoundaryFig[classification_boundary.png]
+    FiguresDir --> RegressionFig[regression_scatter.png]
+    FiguresDir --> SummaryFig[summary_plot.png]
+    
+    SrcDir --> SrcInit[__init__.py]
+    
+    TestsDir --> TestMain[test_main.py]
+    
+    DocsDir --> DiagramsDir[diagrams/]
+    DocsDir --> HTMLDir[html/]
+    
+    DiagramsDir --> WorkflowMMD[workflow.mmd]
+    DiagramsDir --> StructureMMD[structure.mmd]
+    
+    HTMLDir --> IndexHTML[index.html]
+    
+    Main --> Func1[generate_test_data]
+    Main --> Func2[save_to_csv]
+    Main --> Func3[load_from_csv]
+    Main --> Func4[plot_scatter]
+    Main --> Func5[plot_line_chart]
+    Main --> Func6[plot_classification_boundary]
+    Main --> Func7[plot_regression_scatter]
+    Main --> Func8[create_summary_plot]
+    Main --> Func9[main]
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 執行流程圖 -->
+            <section class="section">
+                <h2>🔄 執行流程圖</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+flowchart TD
+    Start([開始執行]) --> GenerateData[產生測試資料<br/>generate_test_data]
+    
+    GenerateData --> DataFrame[測試資料<br/>DataFrame]
+    
+    DataFrame --> SaveCSV[寫入 CSV 檔案<br/>save_to_csv]
+    SaveCSV --> CSVFile[CSV 檔案<br/>data/test_data.csv]
+    
+    CSVFile --> LoadCSV[讀取 CSV 檔案<br/>load_from_csv]
+    LoadCSV --> LoadedData[載入的資料<br/>DataFrame]
+    
+    LoadedData --> Visualization{選擇視覺化類型}
+    
+    Visualization -->|散點圖| PlotScatter[繪製散點圖<br/>plot_scatter]
+    Visualization -->|折線圖| PlotLine[繪製折線圖<br/>plot_line_chart]
+    Visualization -->|分類邊界| PlotBoundary[繪製分類邊界圖<br/>plot_classification_boundary]
+    Visualization -->|迴歸散點| PlotRegression[繪製迴歸散點圖<br/>plot_regression_scatter]
+    Visualization -->|綜合圖表| PlotSummary[繪製綜合圖表<br/>create_summary_plot]
+    
+    PlotScatter --> ScatterPNG[散點圖 PNG<br/>figures/scatter_plot.png]
+    PlotLine --> LinePNG[折線圖 PNG<br/>figures/line_chart.png]
+    PlotBoundary --> BoundaryPNG[分類邊界圖 PNG<br/>figures/classification_boundary.png]
+    PlotRegression --> RegressionPNG[迴歸散點圖 PNG<br/>figures/regression_scatter.png]
+    PlotSummary --> SummaryPNG[綜合圖表 PNG<br/>figures/summary_plot.png]
+    
+    ScatterPNG --> End([完成])
+    LinePNG --> End
+    BoundaryPNG --> End
+    RegressionPNG --> End
+    SummaryPNG --> End
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,73 @@
+%% Matplotlib 視覺化範本 - 專案結構圖
+graph TB
+    Root[matplotlib_template/] --> README[README.md]
+    Root --> DevTemplate[dev-template.md]
+    Root --> Main[main.py]
+    Root --> Req[requirements.txt]
+    Root --> DataDir[data/]
+    Root --> FiguresDir[figures/]
+    Root --> SrcDir[src/]
+    Root --> NotebooksDir[notebooks/]
+    Root --> TestsDir[tests/]
+    Root --> DocsDir[docs/]
+    
+    DataDir --> DataCSV[test_data.csv]
+    
+    FiguresDir --> ScatterFig[scatter_plot.png]
+    FiguresDir --> LineFig[line_chart.png]
+    FiguresDir --> BoundaryFig[classification_boundary.png]
+    FiguresDir --> RegressionFig[regression_scatter.png]
+    FiguresDir --> SummaryFig[summary_plot.png]
+    
+    SrcDir --> SrcInit[__init__.py]
+    
+    TestsDir --> TestMain[test_main.py]
+    
+    DocsDir --> DiagramsDir[diagrams/]
+    DocsDir --> HTMLDir[html/]
+    
+    DiagramsDir --> WorkflowMMD[workflow.mmd]
+    DiagramsDir --> StructureMMD[structure.mmd]
+    
+    HTMLDir --> IndexHTML[index.html]
+    
+    Main --> Func1[generate_test_data]
+    Main --> Func2[save_to_csv]
+    Main --> Func3[load_from_csv]
+    Main --> Func4[plot_scatter]
+    Main --> Func5[plot_line_chart]
+    Main --> Func6[plot_classification_boundary]
+    Main --> Func7[plot_regression_scatter]
+    Main --> Func8[create_summary_plot]
+    Main --> Func9[main]
+    
+    %% 樣式
+    classDef fileClass fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef dirClass fill:#f1f8e9,stroke:#558b2f,stroke-width:2px
+    classDef funcClass fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    
+    class README,DevTemplate,Main,Req,DataCSV,ScatterFig,LineFig,BoundaryFig,RegressionFig,SummaryFig,SrcInit,TestMain,WorkflowMMD,StructureMMD,IndexHTML fileClass
+    class DataDir,FiguresDir,SrcDir,NotebooksDir,TestsDir,DocsDir,DiagramsDir,HTMLDir dirClass
+    class Func1,Func2,Func3,Func4,Func5,Func6,Func7,Func8,Func9 funcClass
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

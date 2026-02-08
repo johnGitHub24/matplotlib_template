@@ -1,0 +1,64 @@
+%% Matplotlib 視覺化範本 - 執行流程圖
+flowchart TD
+    Start([開始執行]) --> GenerateData[產生測試資料<br/>generate_test_data]
+    
+    GenerateData --> DataFrame[測試資料<br/>DataFrame]
+    
+    DataFrame --> SaveCSV[寫入 CSV 檔案<br/>save_to_csv]
+    SaveCSV --> CSVFile[CSV 檔案<br/>data/test_data.csv]
+    
+    CSVFile --> LoadCSV[讀取 CSV 檔案<br/>load_from_csv]
+    LoadCSV --> LoadedData[載入的資料<br/>DataFrame]
+    
+    LoadedData --> Visualization{選擇視覺化類型}
+    
+    Visualization -->|散點圖| PlotScatter[繪製散點圖<br/>plot_scatter]
+    Visualization -->|折線圖| PlotLine[繪製折線圖<br/>plot_line_chart]
+    Visualization -->|分類邊界| PlotBoundary[繪製分類邊界圖<br/>plot_classification_boundary]
+    Visualization -->|迴歸散點| PlotRegression[繪製迴歸散點圖<br/>plot_regression_scatter]
+    Visualization -->|綜合圖表| PlotSummary[繪製綜合圖表<br/>create_summary_plot]
+    
+    PlotScatter --> ScatterPNG[散點圖 PNG<br/>figures/scatter_plot.png]
+    PlotLine --> LinePNG[折線圖 PNG<br/>figures/line_chart.png]
+    PlotBoundary --> BoundaryPNG[分類邊界圖 PNG<br/>figures/classification_boundary.png]
+    PlotRegression --> RegressionPNG[迴歸散點圖 PNG<br/>figures/regression_scatter.png]
+    PlotSummary --> SummaryPNG[綜合圖表 PNG<br/>figures/summary_plot.png]
+    
+    ScatterPNG --> End([完成])
+    LinePNG --> End
+    BoundaryPNG --> End
+    RegressionPNG --> End
+    SummaryPNG --> End
+    
+    %% 樣式
+    classDef dataClass fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef processClass fill:#f1f8e9,stroke:#558b2f,stroke-width:2px
+    classDef outputClass fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef decisionClass fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    
+    class DataFrame,LoadedData,CSVFile dataClass
+    class GenerateData,SaveCSV,LoadCSV,PlotScatter,PlotLine,PlotBoundary,PlotRegression,PlotSummary processClass
+    class ScatterPNG,LinePNG,BoundaryPNG,RegressionPNG,SummaryPNG outputClass
+    class Visualization decisionClass
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown 預覽器 - Matplotlib 視覺化範本</title>
+    <!-- 使用 marked.js 來渲染 Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- 使用 highlight.js 來高亮程式碼 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .header .file-name {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+        
+        .toolbar {
+            background: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-primary {
+            background: #28a745;
+            font-weight: bold;
+        }
+        
+        .btn-primary:hover {
+            background: #218838;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .viewer {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            min-height: 500px;
+        }
+        
+        /* Markdown 樣式 */
+        .viewer h1 {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .viewer h2 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .viewer h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .viewer p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .viewer ul, .viewer ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .viewer li {
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+        
+        .viewer code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+        
+        .viewer pre {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        
+        .viewer pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        
+        .viewer blockquote {
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+            margin-left: 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .viewer table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .viewer table th,
+        .viewer table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .viewer table th {
+            background: #667eea;
+            color: white;
+        }
+        
+        .viewer table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .viewer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .viewer a:hover {
+            text-decoration: underline;
+        }
+        
+        .viewer img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .back-link {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .path-hint {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .file-list {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .file-list h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .file-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .file-item:hover {
+            background: #e3f2fd;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .file-item .file-name {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .file-item .file-path {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .directory-label {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📄 Markdown 預覽器</h1>
+        <div class="file-name" id="fileName">本地檔案預覽器</div>
+        <div class="path-hint" id="pathHint">無需 HTTP 伺服器，直接選擇本地檔案</div>
+        <a href="index.html" class="back-link">← 返回文件索引</a>
+    </div>
+    
+    <div class="toolbar">
+        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">📁 選擇檔案</button>
+        <input type="file" id="fileInput" accept=".md,.txt" onchange="loadFileFromInput(this)" style="display: none;">
+        <button class="btn" onclick="showFileList()">📋 顯示檔案列表</button>
+        <button class="btn btn-secondary" onclick="refreshView()">🔄 重新載入</button>
+        <button class="btn btn-secondary" onclick="downloadMarkdown()">💾 下載</button>
+        <button class="btn btn-secondary" onclick="printView()">🖨️ 列印</button>
+    </div>
+    
+    <div class="container">
+        <div class="viewer" id="viewer">
+            <div class="success">
+                <h3>✅ 本地檔案預覽器</h3>
+                <p>這個預覽器可以直接載入本地 Markdown 檔案，<strong>無需 HTTP 伺服器</strong>！</p>
+                <h4>使用方式：</h4>
+                <ol>
+                    <li><strong>點擊「📁 選擇檔案」按鈕</strong>，選擇要查看的 Markdown 檔案</li>
+                    <li><strong>點擊「📋 顯示檔案列表」</strong>，查看建議的檔案位置</li>
+                </ol>
+                <p style="margin-top: 15px;"><strong>💡 提示：</strong>主要檔案包括 <code>README.md</code>、<code>dev-template.md</code> 等。</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentMarkdown = '';
+        let currentFileName = '';
+        
+        // 檔案列表（相對於專案根目錄）
+        const fileList = {
+            'root': [
+                { name: 'README.md', path: '../../README.md' },
+                { name: 'dev-template.md', path: '../../dev-template.md' }
+            ]
+        };
+        
+        // 配置 marked.js
+        marked.setOptions({
+            highlight: function(code, lang) {
+                if (lang && hljs.getLanguage(lang)) {
+                    try {
+                        return hljs.highlight(code, { language: lang }).value;
+                    } catch (err) {}
+                }
+                return hljs.highlightAuto(code).value;
+            },
+            breaks: true,
+            gfm: true
+        });
+        
+        // 從 URL 參數獲取檔案名稱（如果有的話）
+        function getFileName() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('file') || '';
+        }
+        
+        // 顯示檔案列表
+        function showFileList() {
+            const viewer = document.getElementById('viewer');
+            let html = '<div class="file-list">';
+            html += '<h3>📋 可用的 Markdown 檔案</h3>';
+            html += '<p>點擊下方檔案名稱，然後使用「📁 選擇檔案」按鈕選擇對應的檔案：</p>';
+            
+            // 根目錄檔案
+            html += '<div class="directory-label">📄 專案根目錄檔案</div>';
+            fileList.root.forEach(file => {
+                html += `<div class="file-item" onclick="selectFile('${file.path}', '${file.name}')">
+                    <div class="file-name">${file.name}</div>
+                    <div class="file-path">${file.path}</div>
+                </div>`;
+            });
+            
+            html += '</div>';
+            html += '<div class="warning" style="margin-top: 20px;">';
+            html += '<p><strong>💡 使用方式：</strong></p>';
+            html += '<ol>';
+            html += '<li>點擊上方檔案名稱，記住檔案路徑</li>';
+            html += '<li>點擊「📁 選擇檔案」按鈕</li>';
+            html += '<li>在檔案選擇器中，導航到對應的路徑並選擇檔案</li>';
+            html += '</ol>';
+            html += '<p style="margin-top: 10px;"><strong>範例：</strong>如果要查看「README.md」，請導航到專案根目錄並選擇該檔案。</p>';
+            html += '</div>';
+            
+            viewer.innerHTML = html;
+        }
+        
+        // 選擇檔案（顯示提示）
+        function selectFile(path, name) {
+            const viewer = document.getElementById('viewer');
+            viewer.innerHTML = `
+                <div class="success">
+                    <h3>📁 準備載入檔案</h3>
+                    <p><strong>檔案名稱：</strong> ${name}</p>
+                    <p><strong>建議路徑：</strong> <code>${path}</code></p>
+                    <hr style="margin: 20px 0;">
+                    <p><strong>請按照以下步驟操作：</strong></p>
+                    <ol>
+                        <li>點擊上方「📁 選擇檔案」按鈕</li>
+                        <li>在檔案選擇器中，導航到專案根目錄</li>
+                        <li>選擇檔案 <strong>${name}</strong></li>
+                    </ol>
+                    <p style="margin-top: 15px;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()" style="margin-top: 10px;">
+                            📁 現在選擇檔案
+                        </button>
+                    </p>
+                </div>
+            `;
+        }
+        
+        // 從檔案輸入載入（主要方式）
+        function loadFileFromInput(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentMarkdown = e.target.result;
+                currentFileName = file.name;
+                
+                const fileNameDiv = document.getElementById('fileName');
+                const pathHint = document.getElementById('pathHint');
+                fileNameDiv.textContent = file.name;
+                pathHint.textContent = `來源: 本地檔案 (${file.name})`;
+                
+                const html = marked.parse(currentMarkdown);
+                document.getElementById('viewer').innerHTML = html;
+                hljs.highlightAll();
+            };
+            reader.onerror = function() {
+                document.getElementById('viewer').innerHTML = `
+                    <div class="error">
+                        <h3>❌ 讀取檔案失敗</h3>
+                        <p>無法讀取檔案，請確認檔案是否損壞或權限不足。</p>
+                    </div>
+                `;
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+        
+        // 嘗試從 URL 載入（如果使用 HTTP 伺服器）
+        async function tryLoadFromURL() {
+            const fileName = getFileName();
+            if (!fileName) return false;
+            
+            // 檢查是否在 file:// 協議下
+            if (window.location.protocol === 'file:') {
+                return false; // 在 file:// 下無法使用 fetch
+            }
+            
+            const filePath = fileName.startsWith('../') ? fileName : '../' + fileName;
+            
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) {
+                    return false;
+                }
+                
+                const markdown = await response.text();
+                currentMarkdown = markdown;
+                currentFileName = fileName;
+                
+                const fileNameDiv = document.getElementById('fileName');
+                const pathHint = document.getElementById('pathHint');
+                fileNameDiv.textContent = fileName;
+                pathHint.textContent = `來源: HTTP 伺服器`;
+                
+                const html = marked.parse(markdown);
+                document.getElementById('viewer').innerHTML = html;
+                hljs.highlightAll();
+                return true;
+            } catch (error) {
+                return false;
+            }
+        }
+        
+        // 重新載入
+        function refreshView() {
+            if (currentMarkdown) {
+                const html = marked.parse(currentMarkdown);
+                document.getElementById('viewer').innerHTML = html;
+                hljs.highlightAll();
+            } else {
+                // 嘗試從 URL 載入
+                tryLoadFromURL().then(success => {
+                    if (!success) {
+                        showFileList();
+                    }
+                });
+            }
+        }
+        
+        // 下載原始 Markdown
+        function downloadMarkdown() {
+            if (!currentMarkdown) {
+                alert('沒有可下載的內容，請先選擇一個檔案');
+                return;
+            }
+            
+            const blob = new Blob([currentMarkdown], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentFileName || 'document.md';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // 列印
+        function printView() {
+            window.print();
+        }
+        
+        // 頁面載入時執行
+        window.addEventListener('DOMContentLoaded', function() {
+            // 先嘗試從 URL 載入（如果使用 HTTP 伺服器）
+            tryLoadFromURL().then(success => {
+                if (!success && !getFileName()) {
+                    // 如果沒有 URL 參數，顯示歡迎訊息
+                    // 已經在 HTML 中顯示了
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
